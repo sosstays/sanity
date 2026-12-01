@@ -29,6 +29,9 @@ import { countrySwitcher } from './documents/countrySwitcher'
 import { author } from './documents/author'
 import { redirect } from './documents/redirect'
 import { review } from './documents/review'
+import { resourceHub } from './documents/resources/resourceHub'
+import { resourceSection } from './documents/resources/resourceSection'
+import { resourceItem } from './documents/resources/resourceItem'
 
 export const schemaTypes = [
   // Shared object types
@@ -64,4 +67,7 @@ export const schemaTypes = [
   author,
   redirect,
   review,
+  resourceHub,
+  resourceSection,
+  resourceItem,
 ]
