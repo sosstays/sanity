@@ -57,6 +57,14 @@ const stageConfig = (name: 'researching' | 'hosting', title: string, guidePath: 
       }),
       hubLink('cta', 'Call to action', 'One low-pressure next step for this stage.'),
       defineField({
+        name: 'searchPrompts',
+        title: 'Search bar example questions',
+        type: 'array',
+        description: 'Short questions the search bar at the top of the hub types out for this stage, one after another. Use questions the hub actually answers.',
+        of: [{ type: 'string' }],
+        validation: (rule) => rule.max(6).unique(),
+      }),
+      defineField({
         name: 'guideTitle',
         title: `Guide page title (H1 of ${guidePath})`,
         type: 'string',
