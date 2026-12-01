@@ -13,6 +13,8 @@ import {
   statsHubSingleton,
   trackerTypes,
   trackerHubSingleton,
+  resourceTypes,
+  resourceHubSingleton,
 } from './markets'
 
 // Custom desk structure. Each market (Ireland, India) has its own copy of
@@ -115,6 +117,35 @@ const trackerSection = (S: Builder, m: (typeof markets)[number]) =>
         ])
     )
 
+// Everything for the Host Resource Hub (/resources), in one place per
+// market: the hub singleton (stage order, featured items, FAQs), then the
+// sections and the items they list.
+const resourcesSection = (S: Builder, m: (typeof markets)[number]) =>
+  S.listItem()
+    .id(`resources-${m.id}`)
+    .title('Host Resource Hub')
+    .icon(icon('bookmark'))
+    .child(
+      S.list()
+        .title(`Host Resource Hub – ${m.title}`)
+        .items([
+          singletonItem(S, resourceHubSingleton, `${resourceHubSingleton.type}-${m.id}`),
+          S.divider(),
+          ...resourceTypes.map((t) =>
+            S.listItem()
+              .title(t.title)
+              .child(
+                S.documentList()
+                  .title(`${t.title} – ${m.title}`)
+                  .schemaType(t.type)
+                  .filter('_type == $type && market == $market')
+                  .params({ type: t.type, market: m.id })
+                  .initialValueTemplates([S.initialValueTemplateItem(`${t.type}-${m.id}`)])
+              )
+          ),
+        ])
+    )
+
 const marketSection = (S: Builder, m: (typeof markets)[number]) =>
   S.listItem()
     .id(m.id)
@@ -128,6 +159,7 @@ const marketSection = (S: Builder, m: (typeof markets)[number]) =>
           S.divider(),
           statisticsSection(S, m),
           trackerSection(S, m),
+          resourcesSection(S, m),
           S.divider(),
           ...marketTypes.map((t) =>
             S.listItem()
@@ -162,6 +194,7 @@ const sharedSection = (S: Builder) =>
               !singletonTypeNames.includes(id) &&
               id !== statsHubSingleton.type &&
               id !== trackerHubSingleton.type &&
+              id !== resourceHubSingleton.type &&
               !sharedSingletonTypeNames.includes(id) &&
               !marketTypeNames.includes(id)
             )

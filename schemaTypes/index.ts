@@ -39,6 +39,9 @@ import { trackerApplication } from './documents/tracker/trackerApplication'
 import { trackerMilestone } from './documents/tracker/trackerMilestone'
 import { trackerHub } from './documents/tracker/trackerHub'
 import { trackerRunLog, trackerState } from './documents/tracker/trackerRunLog'
+import { resourceHub } from './documents/resources/resourceHub'
+import { resourceSection } from './documents/resources/resourceSection'
+import { resourceItem } from './documents/resources/resourceItem'
 
 export const schemaTypes = [
   // Shared object types
@@ -88,4 +91,7 @@ export const schemaTypes = [
   trackerMilestone,
   trackerRunLog,
   trackerState,
+  resourceHub,
+  resourceSection,
+  resourceItem,
 ]
