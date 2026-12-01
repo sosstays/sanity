@@ -85,6 +85,14 @@ export const blogPost = defineType({
                     validation: (rule) =>
                       rule.required().uri({ scheme: ['http', 'https', 'mailto', 'tel'], allowRelative: true }),
                   }),
+                  defineField({
+                    name: 'sponsored',
+                    title: 'Affiliate or sponsored link?',
+                    type: 'boolean',
+                    description:
+                      'Turn on for any link we could be paid for: an affiliate or referral link, or a paid placement. The site then marks it rel="sponsored" for search engines. Also say in the text that it is an affiliate link.',
+                    initialValue: false,
+                  }),
                 ],
               }),
               { type: 'anchor' },
