@@ -16,6 +16,22 @@ export const marketTypes = [
   { type: 'partner', title: 'Partners', single: 'Partner', hasCountry: false },
 ] as const
 
+// The statistics hub's market-scoped types. Kept apart from `marketTypes`
+// because the sidebar groups them under one "Statistics" item per market
+// (see structure.ts) instead of listing each at the top level.
+export const statTypes = [
+  { type: 'statDataPoint', title: 'All statistics', single: 'Statistic', hasCountry: false },
+  { type: 'statCategory', title: 'Categories', single: 'Statistics Category', hasCountry: false },
+  { type: 'statSource', title: 'Sources', single: 'Statistics Source', hasCountry: false },
+  { type: 'statReviewTask', title: 'Review tasks', single: 'Statistics Review Task', hasCountry: false },
+  { type: 'statScanLog', title: 'Scan log', single: 'Statistics Scan Log', hasCountry: false },
+  { type: 'statScanState', title: 'Scan state', single: 'Statistics Scan State', hasCountry: false },
+] as const
+
+// One per market (`statsHub-ie`), like the singletons below, but shown
+// inside the "Statistics" item and with no legacy un-suffixed copy.
+export const statsHubSingleton = { type: 'statsHub', title: 'Statistics Hub (page text & headline stats)', icon: 'chart-upward' } as const
+
 // The Host Resource Hub's market-scoped types. Kept apart from `marketTypes`
 // because the sidebar groups them under one "Host Resource Hub" item per
 // market (see structure.ts) instead of listing each at the top level.
@@ -28,7 +44,7 @@ export const resourceTypes = [
 // inside the "Host Resource Hub" item and with no legacy un-suffixed copy.
 export const resourceHubSingleton = { type: 'resourceHub', title: 'Hub page, stages & FAQs', icon: 'bookmark' } as const
 
-export const marketTypeNames: string[] = [...marketTypes, ...resourceTypes].map((t) => t.type)
+export const marketTypeNames: string[] = [...marketTypes, ...statTypes, ...resourceTypes].map((t) => t.type)
 
 // Singletons: one document per market, identified by a fixed ID of the form
 // `<type>-<market>` (e.g. `footer-ie`, `footer-in`). The original un-suffixed

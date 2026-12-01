@@ -9,6 +9,8 @@ import {
   singletonTypeNames,
   sharedSingletons,
   sharedSingletonTypeNames,
+  statTypes,
+  statsHubSingleton,
   resourceTypes,
   resourceHubSingleton,
 } from './markets'
@@ -33,6 +35,52 @@ const singletonItem = (
     .title(title)
     .icon(icon(s.icon))
     .child(S.document().schemaType(s.type).documentId(documentId).title(title))
+
+// Everything for the /statistics hub, in one place per market. "Stats
+// needing review" is the working queue: unpublished drafts plus anything
+// whose status is still Draft or Needs review (the daily scan only ever
+// creates those), alongside the scan's open review tasks.
+const statList = (S: Builder, m: (typeof markets)[number], title: string, type: string, filter: string, params: Record<string, unknown> = {}) =>
+  S.listItem()
+    .title(title)
+    .child(
+      S.documentList()
+        .title(`${title} – ${m.title}`)
+        .schemaType(type)
+        .filter(`_type == $type && market == $market${filter ? ` && (${filter})` : ''}`)
+        .params({ type, market: m.id, ...params })
+        .initialValueTemplates([S.initialValueTemplateItem(`${type}-${m.id}`)])
+    )
+
+const statisticsSection = (S: Builder, m: (typeof markets)[number]) =>
+  S.listItem()
+    .id(`statistics-${m.id}`)
+    .title('Statistics')
+    .icon(icon('bar-chart'))
+    .child(
+      S.list()
+        .title(`Statistics – ${m.title}`)
+        .items([
+          S.listItem()
+            .id(`stats-needing-review-${m.id}`)
+            .title('Stats needing review')
+            .icon(icon('warning-outline'))
+            .child(
+              S.list()
+                .title('Stats needing review')
+                .items([
+                  statList(S, m, 'Draft & needs-review statistics', 'statDataPoint', 'status in ["draft", "needs-review"] || !defined(status) || _id in path("drafts.**")'),
+                  statList(S, m, 'Open review tasks from the daily scan', 'statReviewTask', 'status == "open" || !defined(status)'),
+                ])
+            ),
+          S.divider(),
+          singletonItem(S, statsHubSingleton, `${statsHubSingleton.type}-${m.id}`),
+          statList(S, m, 'Published statistics', 'statDataPoint', 'status == "published"'),
+          statList(S, m, 'Superseded statistics (history)', 'statDataPoint', 'status == "superseded"'),
+          S.divider(),
+          ...statTypes.map((t) => statList(S, m, t.title, t.type, '')),
+        ])
+    )
 
 // Everything for the Host Resource Hub (/resources), in one place per
 // market: the hub singleton (stage order, featured items, FAQs), then the
@@ -74,6 +122,7 @@ const marketSection = (S: Builder, m: (typeof markets)[number]) =>
         .items([
           ...singletons.map((s) => singletonItem(S, s, `${s.type}-${m.id}`)),
           S.divider(),
+          statisticsSection(S, m),
           resourcesSection(S, m),
           S.divider(),
           ...marketTypes.map((t) =>
@@ -107,6 +156,7 @@ const sharedSection = (S: Builder) =>
             const id = listItem.getId() ?? ''
             return (
               !singletonTypeNames.includes(id) &&
+              id !== statsHubSingleton.type &&
               id !== resourceHubSingleton.type &&
               !sharedSingletonTypeNames.includes(id) &&
               !marketTypeNames.includes(id)

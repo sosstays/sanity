@@ -29,6 +29,12 @@ import { countrySwitcher } from './documents/countrySwitcher'
 import { author } from './documents/author'
 import { redirect } from './documents/redirect'
 import { review } from './documents/review'
+import { statSource } from './documents/stats/statSource'
+import { statCategory } from './documents/stats/statCategory'
+import { statDataPoint } from './documents/stats/statDataPoint'
+import { statsHub } from './documents/stats/statsHub'
+import { statReviewTask } from './documents/stats/statReviewTask'
+import { statScanLog, statScanState } from './documents/stats/statScanLog'
 import { resourceHub } from './documents/resources/resourceHub'
 import { resourceSection } from './documents/resources/resourceSection'
 import { resourceItem } from './documents/resources/resourceItem'
@@ -67,6 +73,14 @@ export const schemaTypes = [
   author,
   redirect,
   review,
+  // Statistics hub (/statistics)
+  statsHub,
+  statCategory,
+  statSource,
+  statDataPoint,
+  statReviewTask,
+  statScanLog,
+  statScanState,
   resourceHub,
   resourceSection,
   resourceItem,
