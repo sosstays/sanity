@@ -16,6 +16,7 @@ const OUTCOMES = [
   { title: 'Refused', value: 'refused' },
   { title: 'Withdrawn', value: 'withdrawn' },
   { title: 'Invalid or incomplete', value: 'invalid' },
+  { title: 'Other (split decision or unrecognised wording)', value: 'other' },
 ]
 
 // One planning application picked up by the Short-Term Letting Law

@@ -613,6 +613,10 @@
             {
               "type": "string",
               "value": "invalid"
+            },
+            {
+              "type": "string",
+              "value": "other"
             }
           ]
         },
