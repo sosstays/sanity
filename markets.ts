@@ -32,7 +32,19 @@ export const statTypes = [
 // inside the "Statistics" item and with no legacy un-suffixed copy.
 export const statsHubSingleton = { type: 'statsHub', title: 'Statistics Hub (page text & headline stats)', icon: 'chart-upward' } as const
 
-export const marketTypeNames: string[] = [...marketTypes, ...statTypes].map((t) => t.type)
+// The Host Resource Hub's market-scoped types. Kept apart from `marketTypes`
+// because the sidebar groups them under one "Host Resource Hub" item per
+// market (see structure.ts) instead of listing each at the top level.
+export const resourceTypes = [
+  { type: 'resourceSection', title: 'Sections', single: 'Resource Section', hasCountry: false },
+  { type: 'resourceItem', title: 'All items', single: 'Resource Item', hasCountry: false },
+] as const
+
+// One per market (`resourceHub-ie`), like the singletons below, but shown
+// inside the "Host Resource Hub" item and with no legacy un-suffixed copy.
+export const resourceHubSingleton = { type: 'resourceHub', title: 'Hub page, stages & FAQs', icon: 'bookmark' } as const
+
+export const marketTypeNames: string[] = [...marketTypes, ...statTypes, ...resourceTypes].map((t) => t.type)
 
 // Singletons: one document per market, identified by a fixed ID of the form
 // `<type>-<market>` (e.g. `footer-ie`, `footer-in`). The original un-suffixed

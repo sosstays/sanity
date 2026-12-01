@@ -35,6 +35,9 @@ import { statDataPoint } from './documents/stats/statDataPoint'
 import { statsHub } from './documents/stats/statsHub'
 import { statReviewTask } from './documents/stats/statReviewTask'
 import { statScanLog, statScanState } from './documents/stats/statScanLog'
+import { resourceHub } from './documents/resources/resourceHub'
+import { resourceSection } from './documents/resources/resourceSection'
+import { resourceItem } from './documents/resources/resourceItem'
 
 export const schemaTypes = [
   // Shared object types
@@ -78,4 +81,7 @@ export const schemaTypes = [
   statReviewTask,
   statScanLog,
   statScanState,
+  resourceHub,
+  resourceSection,
+  resourceItem,
 ]
