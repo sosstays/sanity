@@ -5,7 +5,7 @@ import { schemaTypes } from './schemaTypes'
 import { structure } from './structure'
 import { media } from 'sanity-plugin-media'
 import { table } from '@sanity/table'
-import { markets, marketTypes, statTypes } from './markets'
+import { markets, marketTypes, statTypes, trackerTypes } from './markets'
 
 export default defineConfig({
   name: 'default',
@@ -26,9 +26,9 @@ export default defineConfig({
     // Replace the default "new document" templates for market-scoped types
     // so nothing can be created without a market.
     templates: (prev) => [
-      ...prev.filter((t) => ![...marketTypes, ...statTypes].some((m) => m.type === t.schemaType)),
+      ...prev.filter((t) => ![...marketTypes, ...statTypes, ...trackerTypes].some((m) => m.type === t.schemaType)),
       ...markets.flatMap((m) =>
-        [...marketTypes, ...statTypes].map((t) => ({
+        [...marketTypes, ...statTypes, ...trackerTypes].map((t) => ({
           id: `${t.type}-${m.id}`,
           title: `${t.single} (${m.title})`,
           schemaType: t.type,

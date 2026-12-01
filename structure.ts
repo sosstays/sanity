@@ -11,6 +11,8 @@ import {
   sharedSingletonTypeNames,
   statTypes,
   statsHubSingleton,
+  trackerTypes,
+  trackerHubSingleton,
 } from './markets'
 
 // Custom desk structure. Each market (Ireland, India) has its own copy of
@@ -80,6 +82,39 @@ const statisticsSection = (S: Builder, m: (typeof markets)[number]) =>
         ])
     )
 
+// The Short-Term Letting Law Tracker. "Tracker: needs review" is the
+// queue: applications the weekly job could not classify with confidence,
+// plus milestone drafts it raised from a changed official page.
+const trackerSection = (S: Builder, m: (typeof markets)[number]) =>
+  S.listItem()
+    .id(`tracker-${m.id}`)
+    .title('Law tracker')
+    .icon(icon('clipboard'))
+    .child(
+      S.list()
+        .title(`Law tracker – ${m.title}`)
+        .items([
+          S.listItem()
+            .id(`tracker-needs-review-${m.id}`)
+            .title('Tracker: needs review')
+            .icon(icon('warning-outline'))
+            .child(
+              S.list()
+                .title('Tracker: needs review')
+                .items([
+                  statList(S, m, 'Applications to review', 'trackerApplication', 'reviewStatus == "needs-review" || !defined(reviewStatus)'),
+                  statList(S, m, 'Milestone drafts', 'trackerMilestone', '_id in path("drafts.**")'),
+                ])
+            ),
+          S.divider(),
+          singletonItem(S, trackerHubSingleton, `${trackerHubSingleton.type}-${m.id}`),
+          statList(S, m, 'Counted applications (approved & auto-published)', 'trackerApplication', 'reviewStatus in ["approved", "auto"]'),
+          statList(S, m, 'Excluded applications', 'trackerApplication', 'reviewStatus == "excluded"'),
+          S.divider(),
+          ...trackerTypes.map((t) => statList(S, m, t.title, t.type, '')),
+        ])
+    )
+
 const marketSection = (S: Builder, m: (typeof markets)[number]) =>
   S.listItem()
     .id(m.id)
@@ -92,6 +127,7 @@ const marketSection = (S: Builder, m: (typeof markets)[number]) =>
           ...singletons.map((s) => singletonItem(S, s, `${s.type}-${m.id}`)),
           S.divider(),
           statisticsSection(S, m),
+          trackerSection(S, m),
           S.divider(),
           ...marketTypes.map((t) =>
             S.listItem()
@@ -125,6 +161,7 @@ const sharedSection = (S: Builder) =>
             return (
               !singletonTypeNames.includes(id) &&
               id !== statsHubSingleton.type &&
+              id !== trackerHubSingleton.type &&
               !sharedSingletonTypeNames.includes(id) &&
               !marketTypeNames.includes(id)
             )
