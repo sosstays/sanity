@@ -32,6 +32,17 @@ export const statTypes = [
 // inside the "Statistics" item and with no legacy un-suffixed copy.
 export const statsHubSingleton = { type: 'statsHub', title: 'Statistics Hub (page text & headline stats)', icon: 'chart-upward' } as const
 
+// The Short-Term Letting Law Tracker's market-scoped types, grouped under
+// one "Law tracker" item per market like the statistics types above.
+export const trackerTypes = [
+  { type: 'trackerApplication', title: 'All planning applications', single: 'Tracker: Planning Application', hasCountry: false },
+  { type: 'trackerMilestone', title: 'Legal milestones', single: 'Tracker: Legal Milestone', hasCountry: false },
+  { type: 'trackerRunLog', title: 'Run log', single: 'Tracker: Run Log', hasCountry: false },
+  { type: 'trackerState', title: 'State', single: 'Tracker: State', hasCountry: false },
+] as const
+
+export const trackerHubSingleton = { type: 'trackerHub', title: 'Law Tracker Hub (status panel, text & count settings)', icon: 'clipboard' } as const
+
 // The Host Resource Hub's market-scoped types. Kept apart from `marketTypes`
 // because the sidebar groups them under one "Host Resource Hub" item per
 // market (see structure.ts) instead of listing each at the top level.
@@ -44,7 +55,7 @@ export const resourceTypes = [
 // inside the "Host Resource Hub" item and with no legacy un-suffixed copy.
 export const resourceHubSingleton = { type: 'resourceHub', title: 'Hub page, stages & FAQs', icon: 'bookmark' } as const
 
-export const marketTypeNames: string[] = [...marketTypes, ...statTypes, ...resourceTypes].map((t) => t.type)
+export const marketTypeNames: string[] = [...marketTypes, ...statTypes, ...trackerTypes, ...resourceTypes].map((t) => t.type)
 
 // Singletons: one document per market, identified by a fixed ID of the form
 // `<type>-<market>` (e.g. `footer-ie`, `footer-in`). The original un-suffixed
