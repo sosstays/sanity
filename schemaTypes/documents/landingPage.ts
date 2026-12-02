@@ -216,6 +216,14 @@ export const landingPage = defineType({
               initialValue: 'cards',
             },
             {
+              name: 'videoUrl',
+              type: 'url',
+              title: 'YouTube video (optional)',
+              description:
+                'Paste a YouTube link (watch, youtu.be or shorts). The video shows under the body text, above the cards.',
+              validation: (Rule: any) => Rule.uri({scheme: ['https']}),
+            },
+            {
               name: 'items',
               title: 'Items',
               type: 'array',
